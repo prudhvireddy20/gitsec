@@ -187,12 +187,54 @@ python main.py --risk-only
 python main.py --trending-only
 ```
 
+### Generate PDF Report
+```bash
+# Generate PDF from collected data
+python main.py --pdf
+
+# Complete workflow: collect + generate PDF + show stats
+python main.py --token your_github_token --stats --pdf
+```
+
+### Standalone PDF Generation
+Generate PDF from existing JSON data without re-collecting:
+```bash
+# Using standalone script
+python pdf_report.py output/github_security_intelligence.json
+
+# Or specify custom output PDF path
+python pdf_report.py output/github_security_intelligence.json reports/security_report.pdf
+
+# Using Python directly
+python -c "from src.pdf_generator import generate_pdf_report; generate_pdf_report('output/github_security_intelligence.json')"
+```
+
+### Generate Technical Documentation PDF
+Generate comprehensive technical documentation with detailed walk-through of how the project works:
+```bash
+# Generate technical documentation (18-page PDF)
+python generate_documentation.py
+
+# Or using Python directly
+python src/documentation_pdf.py
+```
+
+**Technical Documentation Includes:**
+- Data Fetching Architecture (REST v3 + GraphQL v4)
+- Intelligence Analysis Techniques (star velocity, activity scoring, fork-to-star ratio)
+- Rate Limit Management & Throttling Strategy
+- Complete Data Collection Pipeline
+- Project Architecture & Module Documentation
+- Classification System (6 categories)
+- Output Format & Intelligence Signals
+
 ### Complete Example
 ```bash
 python main.py \
   --token your_github_token \
   --output ./intelligence_report.json \
-  --stats
+  --stats \
+  --pdf
 ```
 
 ## Output Format
@@ -280,6 +322,8 @@ gitsec-agent/
 │   ├── lib/                            # Installed packages
 │   └── include/                        # C headers
 ├── main.py                             # Main entry point
+├── pdf_report.py                       # Standalone PDF report generation
+├── generate_documentation.py           # Generate technical documentation PDF
 ├── quickstart.sh                       # Quick setup script
 ├── requirements.txt                    # Python dependencies
 ├── README.md                           # This file
@@ -289,9 +333,14 @@ gitsec-agent/
 │   ├── __init__.py                     # Package initialization
 │   ├── github_client.py                # GitHub API wrapper
 │   ├── classifier.py                   # Classification logic
-│   └── collector.py                    # Main collection logic
+│   ├── collector.py                    # Main collection logic
+│   ├── interactive.py                  # User input handling
+│   ├── pdf_generator.py                # PDF report generation
+│   └── documentation_pdf.py            # Technical documentation PDF
 ├── output/                             # Output directory (created at runtime)
-│   └── github_security_intelligence.json  # Collection results
+│   ├── github_security_intelligence.json         # Collection results (JSON)
+│   ├── github_security_intelligence.pdf          # Collection report (PDF)
+│   └── github_security_intelligence_technical.pdf # Technical documentation (PDF)
 └── .github/
     └── copilot-instructions.md         # GitHub Copilot instructions
 ```
@@ -322,6 +371,27 @@ Main collection orchestration:
 - `collect_all()` - Perform complete collection
 - `export_json()` - Save results to JSON
 - `get_summary_stats()` - Generate statistics
+
+### `interactive.py`
+User interaction and parameterization:
+- `get_user_topics()` - Get custom topics from user
+- `get_user_keywords()` - Get custom keywords from user
+- `get_user_timeframe()` - Select time-based filtering (1/7/30 days)
+- `get_collection_mode()` - Choose default/custom/hybrid mode
+- `build_search_query()` - Build search queries with date filtering
+- `display_summary()` - Preview collection before starting
+
+### `pdf_generator.py`
+Professional PDF report generation:
+- `GitSecPDFGenerator` - Main PDF generation class
+- `generate_pdf_report()` - Convert JSON to PDF
+- Features: Collection metadata, summary statistics, repository table, detailed listings
+
+### `documentation_pdf.py`
+Technical documentation PDF generation:
+- `TechnicalDocumentationPDF` - Documentation generator class
+- `generate_technical_documentation_pdf()` - Create 18-page technical guide
+- Contents: API architecture, intelligence techniques, rate limiting, data flow, classification system
 
 ## Rate Limits
 

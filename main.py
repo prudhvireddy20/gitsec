@@ -23,6 +23,7 @@ Examples:
   python main.py --output ./custom_output.json    # Custom output file
   python main.py --token YOUR_GITHUB_TOKEN       # Use GitHub token for higher rate limits
   python main.py --stats                  # Show summary statistics
+  python main.py --pdf                    # Generate PDF report
         """
     )
     
@@ -59,6 +60,12 @@ Examples:
         "--trending-only",
         action="store_true",
         help="Include only trending repositories in output"
+    )
+    
+    parser.add_argument(
+        "--pdf",
+        action="store_true",
+        help="Generate PDF report from results"
     )
     
     args = parser.parse_args()
@@ -162,6 +169,21 @@ Examples:
         print("✓ Collection completed successfully")
         print(f"✓ Results saved to: {output_path}")
         print("=" * 60)
+        
+        # Generate PDF if requested
+        if args.pdf:
+            print("\n" + "=" * 60)
+            print("Generating PDF Report...")
+            print("=" * 60)
+            try:
+                from src.pdf_generator import generate_pdf_report
+                pdf_output = str(output_path.parent / "github_security_intelligence.pdf")
+                generate_pdf_report(str(output_path), pdf_output)
+                print(f"✓ PDF Report saved to: {pdf_output}")
+            except ImportError:
+                print("✗ reportlab not installed. Install with: pip install reportlab")
+            except Exception as e:
+                print(f"✗ Error generating PDF: {e}")
         
     except KeyboardInterrupt:
         print("\n⚠ Collection interrupted by user")
