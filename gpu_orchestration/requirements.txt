@@ -1,0 +1,18 @@
+# GPU Orchestration - GPU-Specific Packages Only
+# Install common dependencies from root requirements.txt first:
+#   pip install -r requirements.txt
+#   pip install -r gpu_orchestration/requirements.txt
+
+# ==================== GPU PROCESSING ====================
+sentence-transformers>=2.2.0      # Semantic embeddings
+scikit-learn>=1.3.0                # Machine learning algorithms
+hdbscan>=0.8.29                    # Advanced clustering
+
+# ==================== OPTIONAL ====================
+# Uncomment for Colab environment detection
+# pydata-google-auth>=1.8.0
+# google-colab>=1.0.0
+#
+# Uncomment for experiment tracking
+# tensorboard>=2.14.0
+# wandb>=0.16.0
